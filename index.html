@@ -1,0 +1,833 @@
+
+
+Portfolio · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mostafa Ashraf — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --bg:        #0A0F1E;
+    --bg-card:   #0F1629;
+    --bg-card2:  #131c34;
+    --border:    #1e2d4d;
+    --cyan:      #00D4FF;
+    --cyan-dim:  rgba(0,212,255,0.12);
+    --cyan-glow: rgba(0,212,255,0.25);
+    --green:     #00FF9C;
+    --text:      #E8EDF5;
+    --muted:     #6B7A99;
+    --tag-bg:    #162038;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+ 
+  /* ── NAV ─────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 60px;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--cyan);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+ 
+  /* ── HERO ────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; max-width: 780px; text-align: center; }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--cyan);
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero-name span { color: var(--cyan); }
+  .hero-terminal {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--green);
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 22px;
+    display: inline-block;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+  .cursor {
+    display: inline-block;
+    width: 9px; height: 16px;
+    background: var(--green);
+    margin-left: 3px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .hero-subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 11px 24px;
+    border-radius: 7px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--cyan);
+    color: #0A0F1E;
+  }
+  .btn-primary:hover { background: #29deff; transform: translateY(-1px); box-shadow: 0 6px 24px var(--cyan-glow); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+  }
+  .btn-outline:hover { background: var(--cyan-dim); transform: translateY(-1px); }
+  .hero-contacts {
+    display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;
+    margin-top: 36px;
+  }
+  .hero-contacts a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: color .2s;
+  }
+  .hero-contacts a:hover { color: var(--cyan); }
+ 
+  /* ── LAYOUT ──────────────────────────────── */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 32px;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 48px;
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--cyan);
+    opacity: 0.6;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+ 
+  /* ── ABOUT ───────────────────────────────── */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 48px;
+    align-items: start;
+  }
+  #about p { color: var(--muted); margin-bottom: 14px; font-size: 15px; line-height: 1.75; }
+  #about p span { color: var(--text); }
+  #about p strong { color: var(--cyan); font-weight: 500; }
+  .about-stats { display: flex; flex-direction: column; gap: 14px; }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+  }
+ 
+  /* ── EXPERIENCE ──────────────────────────── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--cyan), var(--border) 80%, transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -26px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--cyan);
+  }
+  .tl-item:first-child::before { background: var(--cyan); }
+  .tl-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    transition: border-color .25s;
+  }
+  .tl-card:hover { border-color: rgba(0,212,255,0.35); }
+  .tl-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .tl-role { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: #fff; }
+  .tl-period { font-family: var(--font-mono); font-size: 12px; color: var(--cyan); opacity: 0.7; }
+  .tl-company { font-size: 14px; color: var(--cyan); margin-bottom: 10px; font-weight: 500; }
+  .tl-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+ 
+  /* ── SKILLS ──────────────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .skill-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 18px;
+  }
+  .skill-col-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-col:nth-child(1) .skill-col-title { color: #00D4FF; }
+  .skill-col:nth-child(2) .skill-col-title { color: #A78BFA; }
+  .skill-col:nth-child(3) .skill-col-title { color: #34D399; }
+  .skill-col:nth-child(4) .skill-col-title { color: #FB923C; }
+  .skill-item {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.5;
+  }
+  .skill-item:last-child { border-bottom: none; }
+  .skill-name { color: var(--text); font-weight: 500; }
+ 
+  
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .proj-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color .25s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .proj-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-2px); }
+  .proj-card:hover::before { opacity: 1; }
+  .proj-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    border-radius: 4px;
+    padding: 3px 8px;
+    margin-bottom: 10px;
+  }
+  .proj-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .proj-desc { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+ 
+  /* ── CERTS ───────────────────────────────── */
+  .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .cert-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .cert-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--cyan-dim);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .cert-name { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+  .cert-meta { font-size: 12px; color: var(--muted); }
+ 
+  /* ── EDUCATION ───────────────────────────── */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+  }
+  .edu-degree { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: #fff; margin-bottom: 4px; }
+  .edu-field { font-size: 14px; color: var(--cyan); margin-bottom: 6px; }
+  .edu-school { font-size: 13px; color: var(--muted); }
+  .edu-period { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 8px; }
+ 
+  /* ── FOOTER ──────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 36px 24px;
+  }
+  footer p { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  footer a { color: var(--cyan); text-decoration: none; }
+ 
+  /* ── SCROLL FADE IN ──────────────────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+ 
+  /* ── RESPONSIVE ──────────────────────────── */
+  @media (max-width: 720px) {
+    nav { padding: 0 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 12px; }
+    .section { padding: 60px 20px; }
+    #about .about-grid { grid-template-columns: 1fr; }
+    .about-stats { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .stat-card { flex: 1; min-width: 120px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mostafa Ashraf</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow"> SOFTWARE ENGINEER · CLOUD &amp; 5G CORE DEVELOPER</p>
+    <h1 class="hero-name">Mostafa <span>Ashraf</span></h1>
+    <div class="hero-terminal">
+      <span style="color:#6B7A99">$</span> specialization --list<br/>
+      <span id="typed-text"></span><span class="cursor"></span>
+    </div>
+    <p class="hero-subtitle">
+      Building performance-critical systems in modern C++, cloud-native 5G/OpenRAN platforms, and distributed architectures. GSoC contributor, AWS certified, open-source advocate.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:mostaphaashraf1998@gmail.com" class="btn btn-primary">✉ Get in Touch</a>
+      <a href="https://github.com/Mostafa-ashraf19" target="_blank" class="btn btn-outline">⌥ GitHub</a>
+      <a href="https://www.linkedin.com/in/mostafa-ashraf19" target="_blank" class="btn btn-outline">in LinkedIn</a>
+    </div>
+    <div class="hero-contacts">
+      <a href="tel:+201112232652">📞 (+20) 01112232652</a>
+      <a href="mailto:mostaphaashraf1998@gmail.com">✉ mostaphaashraf1998@gmail.com</a>
+      <a href="https://github.com/Mostafa-ashraf19" target="_blank">⌥ Mostafa-ashraf19</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="section fade-up">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p><span>I'm a <strong>Software Engineer</strong> specializing in modern C++ systems, cloud-native architectures, and 5G Core/OpenRAN technologies.</span></p>
+        <p>Holding a B.Sc. in Computer &amp; Systems Engineering from Ain Shams University and currently pursuing my M.Sc. in the same field, I've built large-scale, performance-critical systems — from contributing to OpenAirInterface (OAI) and ns-O-RAN/FlexRIC to developing telecom cloud-native modules like Charging Function (CHF).</p>
+        <p>My work spans <strong>system-level design</strong>, distributed systems, CI/CD pipelines, and containerized environments using Docker and Kubernetes. I'm a former Google Summer of Code contributor and mentor at Jenkins, and I presented my work at the OAI 10th Anniversary Workshop in France.</p>
+        <p>Outside engineering, I serve as an <strong>Instructor at NTI</strong> and Teaching Assistant at Ain Shams University, teaching distributed computing and high-performance computing. Currently preparing for the AWS Solutions Architect certification.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3×</div>
+          <div class="stat-label">GSoC Contributor/Mentor</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Projects Shipped</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">AWS</div>
+          <div class="stat-label">Certified Cloud Practitioner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- EXPERIENCE -->
+<section id="experience" style="background: rgba(15,22,41,0.3);">
+  <div class="section fade-up">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+ 
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Instructor</div>
+            <div class="tl-period">Jun 2025 – Present</div>
+          </div>
+          <div class="tl-company">National Telecommunication Institute (NTI)</div>
+          <div class="tl-desc">Teach core software development fundamentals across multiple technical tracks. Deliver specialized training in Applied Data Science, DevOps, and Cloud. Prepare candidates for AWS certifications — Cloud Practitioner, Developer, Solutions Architect. Design course materials, hands-on labs, and real-world use cases.</div>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Software Engineer</div>
+            <div class="tl-period">Apr 2022 – Present</div>
+          </div>
+          <div class="tl-company">Orange Innovation Egypt</div>
+          <div class="tl-desc">Designed a custom LoRa mesh communication protocol following OSI architecture. Contributed to ns-O-RAN/FlexRIC: implemented E2AP v1.01, KPM-RC v3, and KPI-based handover decision logic. Built an Energy Saving xApp for 5G RAN optimization. Integrated RIC-TaaP with FlexRIC via OAI for LTE/5G simulation. Presented work at OAI 10th Anniversary Workshop in France. Developed CHF for traffic calculation and quota management in OAI Core. Led code reviews, refactored legacy components, and mentored interns.</div>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Teaching Assistant</div>
+            <div class="tl-period">Feb 2022 – Oct 2025</div>
+          </div>
+          <div class="tl-company">Faculty of Engineering, Ain Shams University</div>
+          <div class="tl-desc">Taught Distributed Computing, Data Structures &amp; Algorithms, High-Performance Computing, and Advanced Programming. Developed course materials, labs, activities, and supervised student projects.</div>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Software Developer</div>
+            <div class="tl-period">Nov 2022 – Nov 2023</div>
+          </div>
+          <div class="tl-company">Egyptian Armed Forces (Government/Military Service)</div>
+          <div class="tl-desc">Built full-stack applications using ReactJS, NodeJS, and SQL databases. Integrated REST APIs and WebSockets to connect embedded devices with UI. Configured a local network for 50+ PCs.</div>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">GSoC Mentor</div>
+            <div class="tl-period">Feb 2023 – Aug 2023</div>
+          </div>
+          <div class="tl-company">Google Summer of Code — Jenkins</div>
+          <div class="tl-desc">Guided contributors on code reviews, documentation, and integrating projects into Jenkins (plugin health score probes).</div>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Open Source Contributor — GSoC</div>
+            <div class="tl-period">May 2022 – Oct 2022</div>
+          </div>
+          <div class="tl-company">CGAL (Computational Geometry Algorithms Library)</div>
+          <div class="tl-desc">Refactored the CGAL library following Model–View–Presenter (MVP) design pattern. Enabled runtime-configurable features and UI integration. Applied template metaprogramming, added new features, fixed bugs, and enabled OpenGL support.</div>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Open Source Contributor — GSoC</div>
+            <div class="tl-period">May 2021 – Aug 2021</div>
+          </div>
+          <div class="tl-company">GraphicsFuzz (Google)</div>
+          <div class="tl-desc">Contributed to SPIRV-Fuzz for exploring GPU driver vulnerabilities. Applied metamorphic testing to generate diverse shader inputs. Contributed to Shadertrap by developing and integrating GLSL shaders into Google's codebase. Designed GPU shader programs and reported bugs in SwiftShader and spirv-opt.</div>
+        </div>
+      </div>
+ 
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Machine Learning Intern</div>
+            <div class="tl-period">Mar 2021 – Aug 2021</div>
+          </div>
+          <div class="tl-company">Amazon Web Services (AWS) — MCIT Program</div>
+          <div class="tl-desc">AWS training and ML engineering tasks as part of MCIT program.</div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section fade-up">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+ 
+      <div class="proj-card">
+        <div class="proj-badge">🎓 Graduation Project</div>
+        <div class="proj-name">BrainWheel</div>
+        <div class="proj-desc">EEG-based brain-controlled smart wheelchair with autonomous &amp; manual modes. ML for control and safety features. Awarded <em>Excellent</em> — Top 5 in Dell Envision the Future competition.</div>
+      </div>
+ 
+      <div class="proj-card">
+        <div class="proj-badge">5G / OpenRAN</div>
+        <div class="proj-name">RIC Testing Platform (ns-O-RAN-FlexRIC)</div>
+        <div class="proj-desc">Open-source simulator and RIC testing integration implementing E2AP and KPM v3 protocols for 5G RAN optimization and testing.</div>
+      </div>
+ 
+      <div class="proj-card">
+        <div class="proj-badge">Telecom · C++</div>
+        <div class="proj-name">OAI Charging Function (CHF)</div>
+        <div class="proj-desc">Custom C++ CHF integrated with NRF &amp; SMF for traffic calculation and quota management within OpenAirInterface core infrastructure.</div>
+      </div>
+ 
+      <div class="proj-card">
+        <div class="proj-badge">Python · ML</div>
+        <div class="proj-name">TourchPIP</div>
+        <div class="proj-desc">Deep-learning Python package implementing layers, activations, and a complete training loop. Available as a pip-installable package.</div>
+      </div>
+ 
+      <div class="proj-card">
+        <div class="proj-badge">ML · Flask · AWS</div>
+        <div class="proj-name">ML Web Apps Suite</div>
+        <div class="proj-desc">CNN Dog Breed Classifier, Plagiarism Detector, and Sentiment Web App — Flask apps deployed on AWS, demonstrating end-to-end ML pipelines and web integration.</div>
+      </div>
+ 
+      <div class="proj-card">
+        <div class="proj-badge">C++ · Qt</div>
+        <div class="proj-name">Search Engine</div>
+        <div class="proj-desc">High-performance search across 100k+ files using a trie data structure, PostgreSQL for indexing, and a C++/Qt desktop UI.</div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- SKILLS -->
+<section id="skills" style="background: rgba(15,22,41,0.3);">
+  <div class="section fade-up">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+ 
+      <div class="skill-col">
+        <div class="skill-col-title">Expert Level</div>
+        <div class="skill-item"><span class="skill-name">C++ (11/14/17)</span><br/>STL, templates, OOP, multithreading, design patterns</div>
+        <div class="skill-item"><span class="skill-name">Qt Framework</span><br/>GUI, event-driven apps, real-time modules</div>
+        <div class="skill-item"><span class="skill-name">Python</span><br/>Scripting, Flask</div>
+        <div class="skill-item"><span class="skill-name">Software Architecture</span><br/>OOP, SOLID, modular &amp; clean design</div>
+        <div class="skill-item"><span class="skill-name">5G &amp; Open RAN</span><br/>E2AP, KPM, xApps, ns-O-RAN-FlexRIC, OAI CHF &amp; UPF</div>
+        <div class="skill-item"><span class="skill-name">Linux Systems</span><br/>GDB, Valgrind, ASAN/TSAN, CMake, Make</div>
+      </div>
+ 
+      <div class="skill-col">
+        <div class="skill-col-title">Advanced</div>
+        <div class="skill-item"><span class="skill-name">Docker &amp; Microservices</span><br/>Containerized 5G core modules</div>
+        <div class="skill-item"><span class="skill-name">AWS Cloud &amp; DevOps</span><br/>EC2, S3, SageMaker, CI/CD pipelines</div>
+        <div class="skill-item"><span class="skill-name">Distributed Computing</span><br/>OpenMP, MPI, multithreading</div>
+        <div class="skill-item"><span class="skill-name">Machine Learning</span><br/>Agentic AI, LLMs, Deep Learning, NumPy, Pandas, TensorFlow</div>
+        <div class="skill-item"><span class="skill-name">Full-Stack (Node.js / React)</span><br/>REST APIs, WebSockets, front-end components</div>
+        <div class="skill-item"><span class="skill-name">Databases</span><br/>PostgreSQL, MySQL, SQLite, MongoDB</div>
+        <div class="skill-item"><span class="skill-name">APIs</span><br/>gRPC, SOAP, REST integration</div>
+      </div>
+ 
+      <div class="skill-col">
+        <div class="skill-col-title">Intermediate</div>
+        <div class="skill-item"><span class="skill-name">Machine Learning</span><br/>SageMaker, CNNs, Flask web apps</div>
+        <div class="skill-item"><span class="skill-name">Embedded Systems</span><br/>AVR, TivaC, IoT data visualization</div>
+        <div class="skill-item"><span class="skill-name">Networking</span><br/>OSI layers, protocol design, LoRa mesh</div>
+        <div class="skill-item"><span class="skill-name">Kubernetes</span><br/>Container orchestration</div>
+        <div class="skill-item"><span class="skill-name">CUDA</span><br/>GPU acceleration basics</div>
+      </div>
+ 
+      <div class="skill-col">
+        <div class="skill-col-title">Basic / Familiar</div>
+        <div class="skill-item"><span class="skill-name">VLSI / HDL</span><br/>VHDL, Verilog (academic background)</div>
+        <div class="skill-item"><span class="skill-name">AutoCAD</span><br/>Design documentation (past experience)</div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section fade-up">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Master of Science (M.Sc.)</div>
+        <div class="edu-field">Electrical Engineering (Computer &amp; Systems Engineering)</div>
+        <div class="edu-school">Ain Shams University</div>
+        <div class="edu-period">2024 – 2026</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Engineering (B.Sc.)</div>
+        <div class="edu-field">Computer &amp; Systems Engineering</div>
+        <div class="edu-school">Ain Shams University — Graduated 2021</div>
+        <div class="edu-period" style="color:var(--cyan)">Graduation Project: BrainWheel — <em>Excellent</em></div>
+      </div>
+    </div>
+ 
+    <h3 style="font-family:var(--font-display);font-size:18px;color:#fff;margin:40px 0 20px;font-weight:600;">Selected Courses &amp; Certifications</h3>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">☁️</div>
+        <div>
+          <div class="cert-name">AWS Certified Cloud Practitioner (CLF-C02)</div>
+          <div class="cert-meta">Amazon Web Services — Aug 2024</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏆</div>
+        <div>
+          <div class="cert-name">Google Summer of Code</div>
+          <div class="cert-meta">Contributor (2021, 2022) · Mentor (2023)</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">Cloud DevOps Nanodegree</div>
+          <div class="cert-meta">Udacity</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚛️</div>
+        <div>
+          <div class="cert-name">React Developer Nanodegree</div>
+          <div class="cert-meta">Udacity</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚙️</div>
+        <div>
+          <div class="cert-name">Complete Modern C++ (11/14/17)</div>
+          <div class="cert-meta">Udemy</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div>
+          <div class="cert-name">AWS re/Start BootCamp</div>
+          <div class="cert-meta">Sprints — Cloud Fundamentals &amp; Job Readiness</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section id="contact" style="background: rgba(15,22,41,0.3);">
+  <div class="section fade-up" style="text-align:center;max-width:600px;">
+    <div class="section-header" style="justify-content:center;">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    <p style="color:var(--muted);font-size:16px;margin-bottom:36px;line-height:1.75;">
+      Currently open to new opportunities in systems engineering, 5G/cloud-native platforms, and distributed computing. Whether it's a project, collaboration, or just a conversation — I'd love to connect.
+    </p>
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;">
+      <a href="mailto:mostaphaashraf1998@gmail.com" class="btn btn-primary" style="font-size:15px;padding:14px 32px;">✉ mostaphaashraf1998@gmail.com</a>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
+        <a href="https://github.com/Mostafa-ashraf19" target="_blank" class="btn btn-outline">GitHub (ashraf19)</a>
+        <a href="https://github.com/mostafa-ashraf1709" target="_blank" class="btn btn-outline">GitHub (ashraf1709)</a>
+        <a href="https://www.linkedin.com/in/mostafa-ashraf19" target="_blank" class="btn btn-outline">LinkedIn</a>
+      </div>
+    </div>
+    <p style="margin-top:28px;font-family:var(--font-mono);font-size:13px;color:var(--muted);">
+      Languages: Arabic (Native) · English (C1) · German (A1)
+    </p>
+  </div>
+</section>
+ 
+<footer>
+  <p>Designed &amp; built with intention · <a href="mailto:mostaphaashraf1998@gmail.com">Mostafa Ashraf</a> © 2026</p>
+</footer>
+ 
+<script>
+  // Typed animation
+  const lines = [
+    'C++ · Systems · 5G Core',
+    'OpenRAN · Cloud-Native',
+    'Distributed · Embedded',
+  ];
+  let li = 0, ci = 0, del = false;
+  const el = document.getElementById('typed-text');
+  function type() {
+    const line = lines[li];
+    if (!del) {
+      el.textContent = line.slice(0, ++ci);
+      if (ci === line.length) { del = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = line.slice(0, --ci);
+      if (ci === 0) { del = false; li = (li + 1) % lines.length; }
+    }
+    setTimeout(type, del ? 40 : 70);
+  }
+  type();
+ 
+  // Scroll fade-in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
+ 
